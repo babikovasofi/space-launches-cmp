@@ -7,15 +7,25 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import org.jetbrains.compose.resources.stringResource
 import ru.omgtu.babikova.spacelaunches.Screen
+import ru.omgtu.babikova.spacelaunches.resources.Res
+import ru.omgtu.babikova.spacelaunches.resources.detail_pane_empty
 import ru.omgtu.babikova.spacelaunches.ui.agency.AgencyViewModel
 import ru.omgtu.babikova.spacelaunches.ui.agency.AgencyViewModelFactory
 import ru.omgtu.babikova.spacelaunches.ui.components.LoadContent
@@ -42,21 +52,37 @@ fun AppNavDisplay(
     modifier: Modifier = Modifier,
 ) {
     val backStack by navigator.navStack.collectAsStateWithLifecycle()
+    val listDetailStrategy = rememberListDetailSceneStrategy<Screen>()
+
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
         onBack = { navigator.back() },
         entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
+        sceneStrategies = listOf(listDetailStrategy),
         transitionSpec = { slide(SlideDirection.Start) },
         popTransitionSpec = { slide(SlideDirection.End) },
         predictivePopTransitionSpec = { slide(SlideDirection.End) },
         entryProvider = entryProvider {
-            entry<Screen.List> {
+            entry<Screen.List>(
+                metadata = ListDetailSceneStrategy.listPane(
+                    detailPlaceholder = {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Text(
+                                text = stringResource(Res.string.detail_pane_empty),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
+                ),
+            ) {
                 val viewModel: LaunchListViewModel = viewModel(factory = listViewModelFactory)
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 LaunchListScreen(state = state, onIntent = viewModel::onIntent)
             }
-            entry<Screen.Detail> { key ->
+            entry<Screen.Detail>(
+                metadata = ListDetailSceneStrategy.detailPane(),
+            ) { key ->
                 val viewModel: LaunchDetailViewModel = viewModel(
                     key = "detail-${key.id}",
                     factory = detailViewModelFactory,
