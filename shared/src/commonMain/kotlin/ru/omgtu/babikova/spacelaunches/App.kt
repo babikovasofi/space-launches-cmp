@@ -4,6 +4,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,8 @@ import ru.omgtu.babikova.spacelaunches.data.ThemeStore
 import ru.omgtu.babikova.spacelaunches.data.createApiClient
 import ru.omgtu.babikova.spacelaunches.ui.detail.LaunchDetailViewModelFactory
 import ru.omgtu.babikova.spacelaunches.domain.LaunchRepository
+import ru.omgtu.babikova.spacelaunches.platform.currentPagePath
+import ru.omgtu.babikova.spacelaunches.platform.replacePagePath
 import ru.omgtu.babikova.spacelaunches.ui.list.LaunchListViewModelFactory
 import ru.omgtu.babikova.spacelaunches.ui.pad.PadViewModelFactory
 import ru.omgtu.babikova.spacelaunches.resources.Res
@@ -33,6 +36,8 @@ import ru.omgtu.babikova.spacelaunches.ui.AppTheme
 import ru.omgtu.babikova.spacelaunches.ui.components.AppScaffold
 import ru.omgtu.babikova.spacelaunches.ui.navigation.AppNavDisplay
 import ru.omgtu.babikova.spacelaunches.ui.navigation.Navigator
+import ru.omgtu.babikova.spacelaunches.ui.navigation.initialScreens
+import ru.omgtu.babikova.spacelaunches.ui.navigation.path
 
 @Composable
 fun App() {
@@ -53,7 +58,7 @@ fun App() {
     val repository: LaunchRepository = remember { LaunchRepositoryImpl(client, cache) }
 
     AppTheme(darkTheme = darkTheme) {
-        val navigator = remember { Navigator() }
+        val navigator = remember { Navigator(initialScreens(currentPagePath())) }
         val listViewModelFactory = remember {
             LaunchListViewModelFactory(repository, favorites, navigator)
         }
@@ -65,6 +70,10 @@ fun App() {
 
         val navStack by navigator.navStack.collectAsStateWithLifecycle()
         val canGoBack by remember { derivedStateOf { navStack.size > 1 } }
+
+        LaunchedEffect(navStack.last()) {
+            replacePagePath(navStack.last().path())
+        }
 
         AppScaffold(
             onBack = navigator::back.takeIf { canGoBack },
