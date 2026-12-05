@@ -5,4 +5,6 @@ sealed interface LaunchListIntent {
     data object Retry : LaunchListIntent
     data object LoadNextPage : LaunchListIntent
     data class CardClicked(val id: String) : LaunchListIntent
+    data class FavoriteToggled(val id: String) : LaunchListIntent
+    data object FavoritesFilterToggled : LaunchListIntent
 }

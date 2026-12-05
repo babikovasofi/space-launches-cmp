@@ -23,6 +23,7 @@ import ru.omgtu.babikova.spacelaunches.ui.LoadState
 fun <T> LoadContent(
     state: LoadState<T>,
     onRetry: () -> Unit,
+    emptyText: String? = null,
     content: @Composable (T) -> Unit,
 ) {
     when (state) {
@@ -31,7 +32,7 @@ fun <T> LoadContent(
             modifier = Modifier.fillMaxWidth().padding(24.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(Res.string.nothing_found))
+            Text(emptyText ?: stringResource(Res.string.nothing_found))
         }
         LoadState.Error -> LoadError(onRetry)
         is LoadState.Loaded -> content(state.value)

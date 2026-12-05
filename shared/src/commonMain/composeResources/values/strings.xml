@@ -22,4 +22,8 @@
     <string name="load_error">Не удалось загрузить данные</string>
     <string name="retry">Повторить</string>
     <string name="list_from_cache">Данные из локального хранилища — сеть недоступна</string>
+    <string name="action_favorite_add">В избранное</string>
+    <string name="action_favorite_remove">Убрать из избранного</string>
+    <string name="action_show_favorites">Только избранное</string>
+    <string name="favorites_empty">В избранном пока пусто. Отметьте запуск звёздочкой.</string>
 </resources>

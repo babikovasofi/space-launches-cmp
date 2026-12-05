@@ -63,8 +63,12 @@ fun AppNavDisplay(
                     extras = LaunchDetailViewModelFactory.extrasFor(key.id),
                 )
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                LoadContent(state, onRetry = viewModel::load) {
-                    LaunchDetailScreen(launch = it, onIntent = viewModel::onIntent)
+                LoadContent(state.launch, onRetry = viewModel::load) {
+                    LaunchDetailScreen(
+                        launch = it,
+                        isFavorite = state.isFavorite,
+                        onIntent = viewModel::onIntent,
+                    )
                 }
             }
             entry<Screen.Agency> { key ->

@@ -16,6 +16,7 @@ import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import ru.omgtu.babikova.spacelaunches.ui.agency.AgencyViewModelFactory
+import ru.omgtu.babikova.spacelaunches.data.FavoritesStore
 import ru.omgtu.babikova.spacelaunches.data.LaunchCache
 import ru.omgtu.babikova.spacelaunches.data.LaunchRepositoryImpl
 import ru.omgtu.babikova.spacelaunches.data.ThemeStore
@@ -41,6 +42,7 @@ fun App() {
 
     val store = remember { createKeyValueStore() }
     val themeStore = remember { ThemeStore(store) }
+    val favorites = remember { FavoritesStore(store) }
     var darkTheme by remember { mutableStateOf(themeStore.dark) }
 
     val client = remember { createApiClient() }
@@ -52,8 +54,12 @@ fun App() {
 
     AppTheme(darkTheme = darkTheme) {
         val navigator = remember { Navigator() }
-        val listViewModelFactory = remember { LaunchListViewModelFactory(repository, navigator) }
-        val detailViewModelFactory = remember { LaunchDetailViewModelFactory(repository, navigator) }
+        val listViewModelFactory = remember {
+            LaunchListViewModelFactory(repository, favorites, navigator)
+        }
+        val detailViewModelFactory = remember {
+            LaunchDetailViewModelFactory(repository, favorites, navigator)
+        }
         val agencyViewModelFactory = remember { AgencyViewModelFactory(repository) }
         val padViewModelFactory = remember { PadViewModelFactory(repository) }
 

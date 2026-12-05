@@ -22,4 +22,8 @@
     <string name="load_error">Could not load data</string>
     <string name="retry">Retry</string>
     <string name="list_from_cache">Local data — the network is unavailable</string>
+    <string name="action_favorite_add">Add to favorites</string>
+    <string name="action_favorite_remove">Remove from favorites</string>
+    <string name="action_show_favorites">Favorites only</string>
+    <string name="favorites_empty">No favorites yet. Mark a launch with a star.</string>
 </resources>
