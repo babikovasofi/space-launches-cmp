@@ -16,6 +16,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import ru.omgtu.babikova.spacelaunches.ui.agency.AgencyViewModelFactory
 import ru.omgtu.babikova.spacelaunches.data.LaunchRepositoryImpl
+import ru.omgtu.babikova.spacelaunches.data.ThemeStore
 import ru.omgtu.babikova.spacelaunches.data.createApiClient
 import ru.omgtu.babikova.spacelaunches.ui.detail.LaunchDetailViewModelFactory
 import ru.omgtu.babikova.spacelaunches.domain.LaunchRepository
@@ -24,6 +25,7 @@ import ru.omgtu.babikova.spacelaunches.ui.pad.PadViewModelFactory
 import ru.omgtu.babikova.spacelaunches.resources.Res
 import ru.omgtu.babikova.spacelaunches.resources.action_toggle_theme
 import ru.omgtu.babikova.spacelaunches.resources.ic_theme
+import ru.omgtu.babikova.spacelaunches.store.createKeyValueStore
 import ru.omgtu.babikova.spacelaunches.ui.AppTheme
 import ru.omgtu.babikova.spacelaunches.ui.components.AppScaffold
 import ru.omgtu.babikova.spacelaunches.ui.navigation.AppNavDisplay
@@ -35,7 +37,9 @@ fun App() {
         ImageLoader.Builder(context).diskCache(null).build()
     }
 
-    var darkTheme by remember { mutableStateOf(false) }
+    val store = remember { createKeyValueStore() }
+    val themeStore = remember { ThemeStore(store) }
+    var darkTheme by remember { mutableStateOf(themeStore.dark) }
 
     val client = remember { createApiClient() }
     DisposableEffect(client) {
@@ -56,7 +60,12 @@ fun App() {
         AppScaffold(
             onBack = navigator::back.takeIf { canGoBack },
             actions = {
-                IconButton(onClick = { darkTheme = !darkTheme }) {
+                IconButton(
+                    onClick = {
+                        darkTheme = !darkTheme
+                        themeStore.dark = darkTheme
+                    },
+                ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_theme),
                         contentDescription = stringResource(Res.string.action_toggle_theme),
