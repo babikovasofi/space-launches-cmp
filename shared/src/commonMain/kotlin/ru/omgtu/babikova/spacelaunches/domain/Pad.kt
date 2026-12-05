@@ -1,5 +1,8 @@
 package ru.omgtu.babikova.spacelaunches.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Pad(
     val id: Int,
     val name: String,

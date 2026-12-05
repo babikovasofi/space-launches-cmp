@@ -6,9 +6,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import ru.omgtu.babikova.spacelaunches.Screen
 
-class Navigator {
+class Navigator(initial: List<Screen> = listOf(Screen.List)) {
 
-    private val _navStack = MutableStateFlow<List<Screen>>(listOf(Screen.List))
+    private val _navStack = MutableStateFlow(initial)
     val navStack: StateFlow<List<Screen>> = _navStack.asStateFlow()
 
     fun addToBackStack(screen: Screen) {

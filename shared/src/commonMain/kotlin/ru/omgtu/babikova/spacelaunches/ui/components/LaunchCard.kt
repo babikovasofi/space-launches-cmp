@@ -23,6 +23,8 @@ import ru.omgtu.babikova.spacelaunches.ui.model.LaunchCardUi
 @Composable
 fun LaunchCard(
     card: LaunchCardUi,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -41,7 +43,7 @@ fun LaunchCard(
                     .clip(MaterialTheme.shapes.small),
             )
             Column(
-                modifier = Modifier.padding(start = 12.dp),
+                modifier = Modifier.weight(1f).padding(start = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
@@ -62,6 +64,7 @@ fun LaunchCard(
                 )
                 StatusChip(statusName = card.statusName)
             }
+            FavoriteButton(isFavorite = isFavorite, onClick = onFavoriteClick)
         }
     }
 }

@@ -1,5 +1,8 @@
 package ru.omgtu.babikova.spacelaunches.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Launch(
     val id: String,
     val name: String,
@@ -12,6 +15,7 @@ data class Launch(
     val imageUrl: String?,
 )
 
+@Serializable
 data class LaunchStatus(
     val id: Int,
     val name: String,
@@ -19,12 +23,14 @@ data class LaunchStatus(
     val description: String,
 )
 
+@Serializable
 data class LaunchProvider(
     val id: Int,
     val name: String,
     val type: String,
 )
 
+@Serializable
 data class RocketConfiguration(
     val id: Int,
     val name: String,
@@ -32,6 +38,7 @@ data class RocketConfiguration(
     val variant: String,
 )
 
+@Serializable
 data class Mission(
     val id: Int,
     val name: String,
@@ -40,11 +47,13 @@ data class Mission(
     val orbit: Orbit?,
 )
 
+@Serializable
 data class Orbit(
     val name: String,
     val abbrev: String,
 )
 
+@Serializable
 data class LaunchPad(
     val id: Int,
     val name: String,
@@ -53,6 +62,7 @@ data class LaunchPad(
     val location: PadLocation,
 )
 
+@Serializable
 data class PadLocation(
     val id: Int,
     val name: String,

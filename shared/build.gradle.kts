@@ -10,6 +10,10 @@ plugins {
 }
 
 kotlin {
+    compilerOptions {
+        optIn.add("androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi")
+    }
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -85,6 +89,7 @@ kotlin {
             implementation(libs.kotlinx.coroutinesCore)
             implementation(libs.navigation3.runtime)
             implementation(libs.navigation3.ui)
+            implementation(libs.adaptive.navigation3)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
