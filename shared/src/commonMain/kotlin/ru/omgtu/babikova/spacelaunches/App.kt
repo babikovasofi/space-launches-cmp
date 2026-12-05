@@ -12,9 +12,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import ru.omgtu.babikova.spacelaunches.ui.agency.AgencyViewModelFactory
+import ru.omgtu.babikova.spacelaunches.data.LaunchCache
 import ru.omgtu.babikova.spacelaunches.data.LaunchRepositoryImpl
 import ru.omgtu.babikova.spacelaunches.data.ThemeStore
 import ru.omgtu.babikova.spacelaunches.data.createApiClient
@@ -45,7 +47,8 @@ fun App() {
     DisposableEffect(client) {
         onDispose { client.close() }
     }
-    val repository: LaunchRepository = remember { LaunchRepositoryImpl(client) }
+    val cache = remember { LaunchCache(store, Json { ignoreUnknownKeys = true }) }
+    val repository: LaunchRepository = remember { LaunchRepositoryImpl(client, cache) }
 
     AppTheme(darkTheme = darkTheme) {
         val navigator = remember { Navigator() }

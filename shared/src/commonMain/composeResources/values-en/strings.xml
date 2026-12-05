@@ -21,4 +21,5 @@
     <string name="nothing_found">Nothing found</string>
     <string name="load_error">Could not load data</string>
     <string name="retry">Retry</string>
+    <string name="list_from_cache">Local data — the network is unavailable</string>
 </resources>

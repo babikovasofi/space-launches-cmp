@@ -12,6 +12,7 @@ data class LaunchListContent(
     val items: List<LaunchCardUi>,
     val nextOffset: Int?,
     val nextPage: NextPage = NextPage.Idle,
+    val fromCache: Boolean = false,
 )
 
 enum class NextPage { Idle, Loading, Error }

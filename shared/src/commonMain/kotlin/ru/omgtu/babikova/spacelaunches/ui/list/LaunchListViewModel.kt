@@ -50,7 +50,11 @@ class LaunchListViewModel(
             val content = loadState {
                 val page = repository.getLaunches(query, offset = 0)
                 if (page.items.isEmpty()) null else withContext(Dispatchers.Default) {
-                    LaunchListContent(mergePage(emptyList(), page.items.map { it.toCardUi() }) { it.id }, page.nextOffset)
+                    LaunchListContent(
+                        mergePage(emptyList(), page.items.map { it.toCardUi() }) { it.id },
+                        page.nextOffset,
+                        fromCache = page.fromCache,
+                    )
                 }
             }
             _state.value = LaunchListState(query, content)
@@ -69,7 +73,7 @@ class LaunchListViewModel(
                 val page = repository.getLaunches(current.query, offset)
                 withContext(Dispatchers.Default) {
                     val items = mergePage(content.items, page.items.map { it.toCardUi() }) { it.id }
-                    LaunchListContent(items, page.nextOffset)
+                    LaunchListContent(items, page.nextOffset, fromCache = page.fromCache)
                 }
             }
             _state.value = current.copy(
